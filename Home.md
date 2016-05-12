@@ -1,5 +1,6 @@
 # BITARRAY C++ 
-
+## RELATED PROJECTS
+BITARRAY C#, BITARRAY.JAVA, BITARRAY.JS
 ## GOAL
 BitArray is a C/C++  class library specially designed for IoT and embedded software developers to easily compact and retrieve data stored as bit sequences of an arbitrary length (i.e. not necessarily multiple of 8 ) into array of bytes, not aligning data against bytes but bits. BitArray avoid annoying and quite often long programming to do that. The library would be particularly useful in IoT programming for carrying data over low throughput networks such as Ultra Narrow Band networks like Sigfox, LoRa, etc.
 Basically BitArray provides methods for:  
@@ -7,6 +8,7 @@ Basically BitArray provides methods for:
 2. Retrieve data from the BitArray within a bit range into regular basic typed data such as int, long, float, double, char, bool, byte[], etc.  
 
 Compatibility: BitArray lib is designed to be compatible with most of compilers including limited C++ such Arduino.
+
 ## BASICS
 The bit array is actually stored into an array of unsigned chars in a right to left order i.e. bit0 is the rightmost  least significant bit of bit set, therefore the internal unsigned char array is Little_endianed.
 Internal byte array:
