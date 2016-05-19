@@ -4,7 +4,8 @@
 BitArray is a C/C++, C#, ... (more to come)   classes library specially designed for IoT and embedded software developers to easily compact and retrieve data stored as bit sequences of an arbitrary length (i.e. not necessarily multiple of 8 ) into array of bytes, not aligning data against bytes but bits. BitArray avoid annoying and quite often long programming to do that. The library would be particularly useful in IoT programming for carrying data over low throughput networks such as Ultra Narrow Band networks like Sigfox, LoRa, etc.
 Basically BitArray provides methods for:  
 1. Simply insert n bits from a source (int, long, float, double, char, bool, byte[]) toward  a BitArray starting at a given bit index.  
-2. Retrieve data from the BitArray within a bit range into regular basic typed data such as int, long, float, double, char, bool, byte[], etc.  
+2. You can also append any data to the byte array without worrying about the bit index.
+3. Retrieve data from the BitArray within a bit range into regular basic typed data such as int, long, float, double, char, bool, byte[], etc.  
 
 Compatibility: BitArray lib is designed to be compatible with most of compilers including limited C++ such Arduino.
 
@@ -29,6 +30,23 @@ On top of StoreBits a set of useful methods offered to directly store some bits 
 * 	int StoreLong(int nbits, int atBitPos, long from);
 * 	int StoreFloat(int atBitPos, float from);
 * 	int StoreDouble(int atBitPos, double from);
+
+## SIMPLY APPEND BITS TO THE TAIL OF THE BIT ARRAY
+*	int Append(bool value);
+*	int Append(unsigned char value);
+*	int Append(unsigned char value, int nbits);
+*	int Append(int value);
+*	int Append(int value, int nbits);
+*	int Append(unsigned int value);
+*	int Append(unsigned int value, int nbits);
+*	int Append(long value);
+*	int Append(long value, int nbits);
+*	int Append(unsigned long value);
+*	int Append(unsigned long value, int nbits);
+*	int Append(float value);
+*	int Append(double value);
+*	int Append(unsigned char value[], int length);
+*	int Append(unsigned char value[], int length, int nbits);
 
 ## RETRIEVING REGULAR TYPED DATA FROM CHUNKS OF BIT ARRAY
 Compacted data can be retrieved as a whole byte array:
@@ -73,6 +91,26 @@ bitArray.StoreInt(4, 88, 13);
 bitArray.SetBit(92, true);
 bitArray.StoreBits(31, 0, 93, byteArray, sizeof(byteArray)/sizeof(char));
 bitArray.StoreInt(4, 124, 12);
+
+
+// Doing the same as previously but using Append's methods
+BitArray bitArray2(length);
+	
+bitArray2.Append(b1);
+bitArray2.Append(b2);
+bitArray2.Append(b3);
+bitArray2.Append(i1, 6);
+bitArray2.Append(f1);
+bitArray2.Append(c1);
+bitArray2.Append(l1,32);
+bitArray2.Append(i2,4);
+bitArray2.Append(b4);
+bitArray2.Append(b5);
+bitArray2.Append(b6);
+bitArray2.Append(i3, 4);
+bitArray2.Append(b7);
+bitArray2.Append(byteArray, sizeof(byteArray),31);
+bitArray2.Append(i4, 4);
 
 // Retrieve
 bitArray.Bit(0, &b1);// Retrieve b0 into bool b1
